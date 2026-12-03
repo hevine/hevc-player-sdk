@@ -9,11 +9,11 @@
 > - 本地启动（注意用 `localhost`，Vite 只绑 IPv6 `::1`，`127.0.0.1` 连不上）：
 >   ```bash
 >   # 后端（若未运行）
->   cd /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian && PATH=/usr/local/bin:$PATH npm start
+>   cd /Users/zhua/workSpace/projects/waiyu-baodian && PATH=/usr/local/bin:$PATH npm start
 >   # 前端 5199（代理到后端 4399）
->   cd /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian && PATH=/usr/local/bin:$PATH npm run dev:web
+>   cd /Users/zhua/workSpace/projects/waiyu-baodian && PATH=/usr/local/bin:$PATH npm run dev:web
 >   # 播放器独立演示页 5188
->   cd /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk && npm run dev
+>   cd /Users/zhua/workSpace/projects/hevc-player-sdk && npm run dev
 >   ```
 > - 打开：主应用 http://localhost:5199/ ；播放器演示 http://localhost:5188/ ；健康检查 http://localhost:5199/api/health
 > - 质量门：`tsc --noEmit` 0 错误、`vite build` 成功、SDK 28/28 测试通过
@@ -46,7 +46,7 @@
 ## 0. 前置检查（30 秒）
 
 ```bash
-cd /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk
+cd /Users/zhua/workSpace/projects/hevc-player-sdk
 
 npm -v                  # 10.x
 node -v                 # >= 18
@@ -212,7 +212,7 @@ npm config delete //registry.npmjs.org/:_authToken
 ## 附录 C：发新版
 
 ```bash
-cd /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk
+cd /Users/zhua/workSpace/projects/hevc-player-sdk
 npm version patch    # 0.2.0 → 0.2.1；minor 加功能；major 破坏性变更
 npm publish
 ```

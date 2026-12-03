@@ -3,9 +3,9 @@
 > **文档用途**：给新任务 / 新 agent 的一站式接入说明。照着做完，就能在主应用里用**一套播放器**播放 H265 视频与纯音频（含频谱可视化），且与现有 TTS 朗读链路零耦合。
 >
 > **目标 SDK**：`@waiyubaodian/hevc-player` v0.2，源码位于
-> `/Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk/`
+> `/Users/zhua/workSpace/projects/hevc-player-sdk/`
 >
-> **主项目**：`/Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian/`
+> **主项目**：`/Users/zhua/workSpace/projects/waiyu-baodian/`
 >
 > 配套的「学习 & 迭代详解」见同目录 `ARCHITECTURE-AND-GUIDE.md`。
 
@@ -59,13 +59,13 @@ SDK 是独立代码库，尚未发布到 npm。有三种接入方式，**推荐 
 
 ```bash
 # 1) 在 SDK 目录先构建出 dist（主项目用的是 dist 里的产物）
-cd /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk
+cd /Users/zhua/workSpace/projects/hevc-player-sdk
 npm install
 npm run build        # 产出 dist/，含 ESM/CJS + .d.ts；WASM/Worker 已内联进单文件
 
 # 2) 在主项目安装本地包
-cd /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian
-npm install file:/Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk
+cd /Users/zhua/workSpace/projects/waiyu-baodian
+npm install file:/Users/zhua/workSpace/projects/hevc-player-sdk
 ```
 
 这会在 `package.json` 写入 `"@waiyubaodian/hevc-player": "file:..."`，并在 `node_modules/@waiyubaodian/hevc-player` 建立符号链接。
@@ -75,10 +75,10 @@ npm install file:/Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk
 ### 方式 B：`npm pack` 本地 tarball（交付快照）
 
 ```bash
-cd /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk
+cd /Users/zhua/workSpace/projects/hevc-player-sdk
 npm pack            # 生成 waiyubaodian-hevc-player-0.2.0.tgz
-cd /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian
-npm install /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk/waiyubaodian-hevc-player-0.2.0.tgz
+cd /Users/zhua/workSpace/projects/waiyu-baodian
+npm install /Users/zhua/workSpace/projects/hevc-player-sdk/waiyubaodian-hevc-player-0.2.0.tgz
 ```
 
 适合给主项目一个「冻结版本」，不受 SDK 后续改动影响。
@@ -86,9 +86,9 @@ npm install /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk/waiyubaodi
 ### 方式 C：发布到 npm / 私有 registry
 
 ```bash
-cd /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk
+cd /Users/zhua/workSpace/projects/hevc-player-sdk
 npm publish --access public        # 或配置私有 registry
-cd /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian
+cd /Users/zhua/workSpace/projects/waiyu-baodian
 npm install @waiyubaodian/hevc-player@0.2
 ```
 
@@ -97,7 +97,7 @@ npm install @waiyubaodian/hevc-player@0.2
 ### 验证接入成功
 
 ```bash
-cd /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian
+cd /Users/zhua/workSpace/projects/waiyu-baodian
 PATH=/usr/local/bin:$PATH node -e "import('@waiyubaodian/hevc-player').then(m=>console.log(Object.keys(m)))"
 # 期望输出含 MediaPlayer, H265Player, AudioPlayer, detectMediaType ...
 ```
@@ -260,11 +260,11 @@ import MediaPlayerDemo from './pages/MediaPlayerDemo';
 - **视频**：需 **H265/HEVC 编码** 的 mp4。SDK 演示工程里已有现成测试文件可复制：
 
   ```bash
-  mkdir -p /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian/web/public/media
-  cp /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk/examples/basic/public/test-hevc.mp4 \
-     /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian/web/public/media/demo-hevc.mp4
-  cp /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk/examples/basic/public/test-audio.wav \
-     /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian/web/public/media/demo-audio.wav
+  mkdir -p /Users/zhua/workSpace/projects/waiyu-baodian/web/public/media
+  cp /Users/zhua/workSpace/projects/hevc-player-sdk/examples/basic/public/test-hevc.mp4 \
+     /Users/zhua/workSpace/projects/waiyu-baodian/web/public/media/demo-hevc.mp4
+  cp /Users/zhua/workSpace/projects/hevc-player-sdk/examples/basic/public/test-audio.wav \
+     /Users/zhua/workSpace/projects/waiyu-baodian/web/public/media/demo-audio.wav
   ```
 
   并把示例里的 `DEMOS.audio` 改成 `/media/demo-audio.wav`。
@@ -272,7 +272,7 @@ import MediaPlayerDemo from './pages/MediaPlayerDemo';
 ### 3.7 阶段 1 验收
 
 ```bash
-cd /Users/zhua/WorkBuddy/2026-11-04-12-41-53/waiyu-baodian
+cd /Users/zhua/workSpace/projects/waiyu-baodian
 PATH=/usr/local/bin:$PATH npm run typecheck   # 0 error
 PATH=/usr/local/bin:$PATH npm run build       # 通过
 PATH=/usr/local/bin:$PATH npm run dev         # 打开 http://localhost:5199/#/media-player

@@ -22,7 +22,7 @@
 ## 2. 先跑起来（建立直觉）
 
 ```bash
-cd /Users/zhua/WorkBuddy/2026-11-20-22-40-00/hevc-player-sdk
+cd /Users/zhua/workSpace/projects/hevc-player-sdk
 
 npm install
 npm run typecheck     # 类型检查
